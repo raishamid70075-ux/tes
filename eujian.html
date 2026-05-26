@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="id" class="notranslate" translate="no">
+
+    <head>    
+    <meta charset="utf-8">
+    <meta name="google" content="notranslate" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="E-Ujian: Ujian Tanpa Kertas dengan Hasil Instan">
+    <meta name="author" content="">
+
+    <title>
+        Dashboard Peserta Ujian | e-ujian.com    </title>
+    
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+	<meta name="msapplication-TileColor" content="#ffffff">
+	<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+	<meta name="theme-color" content="#009efb">
+    <meta name="msapplication-navbutton-color" content="#009efb">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#009efb">
+    
+    <link rel="stylesheet" href="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/fontawesome/css/font-awesome.min.css"><link rel="stylesheet" href="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/bootstrap/css/bootstrap.min.css"><link rel="stylesheet" href="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/themes/sb-admin-3/css/sb-admin.css?v=1.1"><link rel="stylesheet" href="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/css/style.css?v=1.5"><link rel="stylesheet" href="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/css/style_peserta.css"><link rel="stylesheet" href="https://www.e-ujian.com/assets/css/arabic.css?v=1.4">    <link rel="icon" type="image/png" sizes="32x32" href="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/images/favicon/favicon-32x32.png">
+
+    <noscript>
+        <style>
+            body *{ 
+                display: none;
+            }
+            #noscr{ 
+                display: block;
+                text-align: center;
+                border:3px solid #333;
+                color:red;
+                font-size: 3em;
+                width:80%;
+                margin:0 auto;
+                padding:50px 10px;
+                background-color:yellow;
+            }
+        </style>
+        <div id="noscr">Aktifkan Javascript untuk mengakses halaman ini.</div>
+    </noscript>
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body oncopy="return false" oncut="return false" onpaste="return false" oncontextmenu="return false" ondragstart="return false" style="-webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; -webkit-touch-callout:none;">
+<style>.note-editable, textarea, input, [contenteditable="true"] { -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important; }</style>    <div id="wrapper01">
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header">
+                <!-- <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button> -->
+                <a class="navbar-brand" href="https://www.e-ujian.com/dashboard">
+                    <img width="160px" src="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/images/logo-v3-1.png" class="img-responsive" /><span class='hidden-xs navbar-lembaga-name'>&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;SMP IT BUNAYYA PADANGSIDIMPUAN</span>	            </a>
+                <p class="navbar-text" id="top-clock"></p>
+            </div>
+            <!-- Top Menu Items -->
+            <ul class="nav navbar-right top-nav">
+                                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><img width="25px" src="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/images/flags/id.png" class=""> <span class="caret"></span></a>
+                    <ul class="dropdown-menu" role="menu">
+                                                <li><a href="https://www.e-ujian.com/setlang/id" class="language"><img width="25px" src="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/images/flags/id.png" class=""> <span>Indonesian</span></a></li>
+                                                <li><a href="https://www.e-ujian.com/setlang/en" class="language"><img width="25px" src="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/images/flags/en.png" class=""> <span>English</span></a></li>
+                                            </ul>
+                </li>
+                                <li class="dropdown">
+                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i>&nbsp;&nbsp;Rais <b class="caret"></b></a>
+
+                    <ul class="dropdown-menu">
+                        <li>
+                                        <a href='https://www.e-ujian.com/password/update' >Ubah Password</a>
+                                    </li>                    </ul>
+                </li>
+                <li>
+                    <a class="nav-link px-3" href="javascript:void(0);" onclick="confirm_logout();">
+						<i class="fa fa-fw fa-power-off"></i> Log Out
+					</a>
+
+					<form id="logout-form" action="https://www.e-ujian.com/logout" method="POST" class="d-none">
+						<input type="hidden" name="_token" value="lK5UCSvXh2Is2KoqPsavzur0j5dHRzxPzLUvZc8F" autocomplete="off">					</form>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="page-wrapper" class="row-content-main">
+
+            <div class="container-fluid">
+                <!-- Page Heading -->
+                <div class="row">
+                    <div class="col-xs-12">
+                        <h1 class="page-header">
+                            	Daftar Sesi Ujian
+                            <span class="pull-right">
+                            		 <a href="https://www.e-ujian.com/tes/cameratest" class="btn btn-default">Tes Kamera</a> <a href="https://www.e-ujian.com/tes/networktest" class="btn btn-default">Tes Jaringan</a>                            </span>
+                        </h1>
+                    </div>
+                </div>
+                <!-- /.row -->
+				
+				<div class="row">
+					<div class="col-xs-12">
+						
+	<style>
+		.box-sesi tr td{
+			padding:10px;
+			border:1px solid #bce8f1;
+			margin:5px;
+			overflow-wrap: break-word;
+		}
+		.box-sesi{
+			margin-bottom:15px;
+		}
+		.box-inside tr td{
+			border:none;
+			margin:0px;
+			padding:2px 0px;
+		}
+		.hasil{
+			font-size:2em;
+		}
+		.p1{
+			font-weight:bold;
+			font-size:1em;
+		}
+		.p2{
+			font-weight:bold;
+		}
+		.header-box{
+			background-color:#d9edf7;
+			color: #31708f;
+		}
+		.header-box.done{
+			background-color: #FFF;
+			color:#31708f;
+		}
+	</style>
+	
+	<div class="alert alert-info alert_1778586328 alert-dismissible">
+		  <button type="button" class="close" data-dismiss="alert">&times;</button>
+		  <h4><i class="icon fa fa-info-circle"></i> Informasi</h4>
+		  <span class="">Berikut ini ditampilkan daftar sesi ujian untuk Anda, diurutkan berdasarkan waktu. Perhatikan bahwa Anda <strong>hanya boleh mengerjakan satu sesi ujian dalam waktu yang sama</strong>. Sebelum dapat mengerjakan sesi ujian yang lain, Anda harus menyelesaikan pengerjaan sesi yang sudah Anda buka terlebih dahulu.</span>
+		</div><div class="row">				
+			<div class="col-xs-12 col-md-4">
+				<table class="box-sesi" width="100%">
+					<tr class="header-box done">
+						<td colspan="2" class="p1">
+							US MATEMATIKA IX T.P 2025-2026 Kelas IX-A						</td>
+					</tr>
+					<tr>
+						<td colspan="2">
+							<div class='text-primary'><strong>Matematika</strong></div><br /><table class='box-inside' width='100%'>
+									<tr>
+										<td width='25%'>Mulai</td>
+										<td width='20px'>:</td>
+										<td>Selasa, 12 Mei 2026 07:45:00 WIB</td>
+									</tr>
+									<tr>
+				<td>Sifat</td>
+				<td>:</td>
+				<td>Serentak</td>
+			</tr>
+									<tr>
+										<td>Durasi</td>
+										<td>:</td>
+										<td>75 Menit</td>
+									</tr>
+									<tr>
+				<td>Batas</td>
+				<td>:</td>
+				<td>Selasa, 12 Mei 2026 09:00:00 WIB</td>
+			</tr> 
+									
+								</table>						</td>
+					</tr>
+					<tr>
+						<td class="text-center"><span class='hasil'>N.A</span></td>
+						<td class="text-center">
+							<a href='https://www.e-ujian.com/tes/result/1139469' class="btn btn-xs btn-info">informasi</a>						</td>
+					</tr>
+				</table>
+			</div>
+					
+			<div class="col-xs-12 col-md-4">
+				<table class="box-sesi" width="100%">
+					<tr class="header-box done">
+						<td colspan="2" class="p1">
+							US SENI BUDAYA KELAS IX T.P 2025-2026 Kelas IX-A						</td>
+					</tr>
+					<tr>
+						<td colspan="2">
+							<div class='text-primary'><strong>Seni Budaya</strong></div><br /><table class='box-inside' width='100%'>
+									<tr>
+										<td width='25%'>Mulai</td>
+										<td width='20px'>:</td>
+										<td>Selasa, 12 Mei 2026 09:00:00 WIB</td>
+									</tr>
+									<tr>
+				<td>Sifat</td>
+				<td>:</td>
+				<td>Serentak</td>
+			</tr>
+									<tr>
+										<td>Durasi</td>
+										<td>:</td>
+										<td>75 Menit</td>
+									</tr>
+									<tr>
+				<td>Batas</td>
+				<td>:</td>
+				<td>Selasa, 12 Mei 2026 10:15:00 WIB</td>
+			</tr> 
+									
+								</table>						</td>
+					</tr>
+					<tr>
+						<td class="text-center"><span class='hasil'>N.A</span></td>
+						<td class="text-center">
+							<a href='https://www.e-ujian.com/tes/result/1140668' class="btn btn-xs btn-info">informasi</a>						</td>
+					</tr>
+				</table>
+			</div>
+					
+			<div class="col-xs-12 col-md-4">
+				<table class="box-sesi" width="100%">
+					<tr class="header-box done">
+						<td colspan="2" class="p1">
+							US PKN Kelas IX TP. 2025/2026 Kelas IX-A						</td>
+					</tr>
+					<tr>
+						<td colspan="2">
+							<div class='text-primary'><strong>PKN</strong></div><br /><table class='box-inside' width='100%'>
+									<tr>
+										<td width='25%'>Mulai</td>
+										<td width='20px'>:</td>
+										<td>Selasa, 12 Mei 2026 10:47:00 WIB</td>
+									</tr>
+									<tr>
+				<td>Sifat</td>
+				<td>:</td>
+				<td>Serentak</td>
+			</tr>
+									<tr>
+										<td>Durasi</td>
+										<td>:</td>
+										<td>75 Menit</td>
+									</tr>
+									<tr>
+				<td>Batas</td>
+				<td>:</td>
+				<td>Selasa, 12 Mei 2026 12:02:00 WIB</td>
+			</tr> 
+									
+								</table>						</td>
+					</tr>
+					<tr>
+						<td class="text-center"><span class='hasil'>N.A</span></td>
+						<td class="text-center">
+							<a href='https://www.e-ujian.com/tes/result/1140811' class="btn btn-xs btn-info">informasi</a>						</td>
+					</tr>
+				</table>
+			</div>
+	</div><br /><div class='row'>				
+			<div class="col-xs-12 col-md-4">
+				<table class="box-sesi" width="100%">
+					<tr class="header-box done">
+						<td colspan="2" class="p1">
+							US B. INDONESIA 2025/2026 Kelas IX-A						</td>
+					</tr>
+					<tr>
+						<td colspan="2">
+							<div class='text-primary'><strong>Bahasa Indonesia</strong></div><br /><table class='box-inside' width='100%'>
+									<tr>
+										<td width='25%'>Mulai</td>
+										<td width='20px'>:</td>
+										<td>Selasa, 12 Mei 2026 13:20:00 WIB</td>
+									</tr>
+									<tr>
+				<td>Sifat</td>
+				<td>:</td>
+				<td>Serentak</td>
+			</tr>
+									<tr>
+										<td>Durasi</td>
+										<td>:</td>
+										<td>40 Menit</td>
+									</tr>
+									<tr>
+				<td>Batas</td>
+				<td>:</td>
+				<td>Selasa, 12 Mei 2026 14:00:00 WIB</td>
+			</tr> 
+									
+								</table>						</td>
+					</tr>
+					<tr>
+						<td class="text-center"><span class='hasil'>N.A</span></td>
+						<td class="text-center">
+							<a href='https://www.e-ujian.com/tes/result/1140920' class="btn btn-xs btn-info">informasi</a>						</td>
+					</tr>
+				</table>
+			</div>
+	</div><br /><legend>Ujian yang Akan Datang</legend><div class='row'>				
+			<div class="col-xs-12 col-md-4">
+				<table class="box-sesi" width="100%">
+					<tr class="header-box ">
+						<td colspan="2" class="p1">
+							US BAHASA INGGRIS KLS IX TP 2025/2026 Kelas IX-A						</td>
+					</tr>
+					<tr>
+						<td colspan="2">
+							<div class='text-primary'><strong>Bahasa Inggris</strong></div><br /><table class='box-inside' width='100%'>
+									<tr>
+										<td width='25%'>Mulai</td>
+										<td width='20px'>:</td>
+										<td>Rabu, 13 Mei 2026 07:45:00 WIB</td>
+									</tr>
+									<tr>
+				<td>Sifat</td>
+				<td>:</td>
+				<td>Serentak</td>
+			</tr>
+									<tr>
+										<td>Durasi</td>
+										<td>:</td>
+										<td>75 Menit</td>
+									</tr>
+									<tr>
+				<td>Batas</td>
+				<td>:</td>
+				<td>Rabu, 13 Mei 2026 09:00:00 WIB</td>
+			</tr> 
+									
+								</table>						</td>
+					</tr>
+					<tr>
+						<td class="text-center"><span class='hasil'>N.A</span></td>
+						<td class="text-center">
+							<p class='btn btn-xs btn-info'>belum waktunya</p>						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+<a href="https://www.e-ujian.com/tes/histori" class="btn btn-primary">Lihat Histori Ujian</a>
+
+
+	
+					</div>
+				</div>
+                
+            </div>
+            <!-- /.container-fluid -->
+
+        </div>
+        <!-- /#page-wrapper -->
+        
+        <div class="footer">
+            &copy; 2020-2026 E-ujian.com | SRV-1778579293 | Your IP: 2404:c0:960a:e3bc:9d2f:40e3:9179:9565        </div>
+
+    </div>
+    <div class="blocking_the_page" id="block_outfocus" style="display:none">
+        <div class="inside-block">
+            <h1><i class='fa fa-times-circle'></i> Oops...</h1>
+            <p>Anda tidak diperbolehkan berinteraksi dengan tab/jendela/aplikasi di luar layar ujian ini. Mohon dipatuhi ya...</p>
+            <br />
+            <p class="text-success">Akses dibuka dalam <span class="block-tick"></span> detik.</p>
+        </div>
+    </div>
+    <div class="stop_the_page" style="display:none">
+        <div class="inside-block">
+            <h1><i class='fa fa-times-circle'></i> Oops...</h1>
+            <p>Gunakan browser Anda dalam ukuran penuh, jangan membukanya menggunakan split-screen atau semacamnya.</p>
+            <br />
+            <p class="text-success">Halaman akan terbuka kembali jika Anda sudah memenuhi ketentuan di atas.</p>
+        </div>
+    </div>
+
+    <!-- Modal -->
+	<div class="modal fade bs-example-modal-lg" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+				<h4 class="modal-title" id="myModalLabel"></h4>
+			</div>
+			<div class="modal-body">
+				
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+			</div>
+		</div>
+	</div>
+	</div>
+
+    <div id="modal-warning" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content modal-content-warning">
+                <div class="modal-header modal-header-warning">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title modal-title-warning" id="myModalLabel"></h4>
+                </div>
+                <div class="modal-body modal-body-warning">
+                    
+                </div>
+                <div class="modal-footer modal-footer-warning">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /#wrapper -->
+
+    <!-- JavaScripts -->
+    <script src="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/js/jquery-3.4.1.min.js"></script><script src="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/bootstrap/js/bootstrap.min.js"></script><script src="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/js/js.cookie.js"></script><script src="https://s3.ap-southeast-1.amazonaws.com/cdn.e-ujian.com/static-assets/js/fullscreen/screenfull.min.js"></script>
+        <script>
+            $(function(){
+                if($(window).width() < 500)
+                {
+                    var title = $('.app-title-name').html();
+                    var limit = 25;
+                    if(title.length > limit)
+                    {
+                        title = title.substring(0,limit);
+                        $('.app-title-name').html(title);
+                    }
+                }
+
+                setInterval(function(){
+                    $.get('https://www.e-ujian.com/activity/update');
+                },Math.floor(Math.random() * (60000 - 30000 + 1)) + 30000);
+            });
+            function load_page_simple(url,div)
+            {
+                dom = div || "#real_content";
+                $.ajax({
+                    async: true,
+                    url: url, 
+                    success: function(result){
+                        $(dom).html(result);
+                    }
+                });
+            }
+            function show_modal_simple(url,title)
+            {
+                $('.modal-title').html(title);
+                load_page_simple(url,'.modal-body');
+                $('#myModal').modal('show');
+            }
+            function confirm_logout()
+            {
+                var txt_confirm = "Apakah Anda yakin akan melakukan LOGOUT?";
+                $(".modal-title-warning").html("Konfirmasi Logout");
+                $(".modal-body-warning").html(txt_confirm);
+
+                var btns = '<a href="javascript:void(0)" onclick="do_logout()" class="btn btn-danger">Ya, Logout Sekarang</a>';
+                btns += ' <button type="button" class="btn btn-default" data-dismiss="modal">Batalkan</button>';
+
+                $('.modal-footer-warning').html(btns);
+                $('#modal-warning').modal('show');
+            }
+            function do_logout()
+            {
+                document.getElementById('logout-form').submit();
+            }
+        </script>
+	
+	
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.css">
+<script>document.addEventListener("selectionchange",function(){var s=window.getSelection();if(s&&s.toString().length>0){s.collapseToEnd();}});</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"38f2f81c7c8a41c8bf8721b9bb0fb650","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+
+</html>

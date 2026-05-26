@@ -1,0 +1,131 @@
+* {
+    margin: 0;
+}
+
+body {
+    background-color: rgb(255, 255, 255);
+}
+
+.kotak {
+    background-color: rgb(102, 146, 182);
+    height: 600px;
+    width: 92%;
+    position: absolute;
+    top: 8%;
+    left: 4%;
+    border-radius: 15px;
+
+}
+
+.menu {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: rgba(255, 255, 255, 0.863);
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    font-size: 7px;
+}
+
+.produk {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    position: absolute;
+    left: 45%;
+    top: 10%;
+    font-size: 7px;
+    color: rgb(255, 255, 255, 0.863);
+}
+
+.blog {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    position: absolute;
+    left: 54%;
+    top: 10%;
+    color: rgba(255, 255, 255, 0.863);
+    font-size: 7px;
+}
+
+.get {
+    font-family: sans-serif;
+    position: absolute;
+    left: 33%;
+    top: 29%;
+    color: rgb(255, 255, 255, 0.952);
+    font-size: 50px;
+
+}
+
+.auto {
+    font-family: sans-serif;
+    position: absolute;
+    left: 26%;
+    top: 45%;
+    color: rgb(255, 255, 255, 0.952);
+    font-size: 50px;
+
+}
+
+.box {
+    height: 32px;
+    width: 100px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 1300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.start {
+    font-family: sans-serif;
+    font-size: 17px;
+}
+
+.box {
+    position: absolute;
+    left: 87%;
+    top: 10%;
+}
+
+.ketik input {
+    outline: none;       /* Menghapus garis biru/hitam bawaan browser */
+    border: none;        /* Menghapus border default agar lebih seamless */
+    padding: 10px 20px;
+    border-radius: 999px;
+    background-color: rgb(75, 129, 165);
+    color: white;        /* Menambahkan warna teks agar terbaca di background gelap */
+    width: 250px;        /* Memberikan lebar yang pas */
+}
+
+
+.ketik input::placeholder {
+    color: aliceblue;
+    font-size: 18px;
+    position: absolute;
+    left: 30px;
+    top: 18px;
+}
+
+.ketik input {
+    position: absolute;
+    left: 26%;
+    top: 69%;
+    width: 607px;
+    height: 32px;
+}
+
+.pr {
+    font-family: sans-serif;
+    position: absolute;
+    top: 83%;
+    left: 40%;
+    color: aliceblue;
+    font-size: 21px;
+}
+
+.aw {
+    font-family: sans-serif;
+    position: absolute;
+    left: 44%;
+    top: 90%;
+    color: aliceblue;
+    font-size: 21px;
+}
