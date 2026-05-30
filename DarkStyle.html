@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio — Premium Business</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<style>
+/* ════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #080808;
+  --bg2:       #0c0c0c;
+  --white:     #ffffff;
+  --muted:     rgba(255,255,255,0.42);
+  --border:    rgba(255,255,255,0.08);
+  --green:     #6dbd80;
+  --green-dim: rgba(109,189,128,0.12);
+}
+
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #222; border-radius: 99px; }
+
+img { display: block; width: 100%; }
+a  { text-decoration: none; color: inherit; }
+
+/* ════════════════════════════════════════
+   LENIS SMOOTH SCROLL
+════════════════════════════════════════ */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* ════════════════════════════════════════
+   SPLIT TEXT ANIMATION
+════════════════════════════════════════ */
+.split-text { overflow: hidden; display: block; }
+.split-text .char {
+  display: inline-block; opacity: 0; transform: translateY(100%) rotate(6deg);
+  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.split-text.animated .char { opacity: 1; transform: translateY(0) rotate(0deg); }
+
+.split-text .char:nth-child(1)  { transition-delay: 0.00s; }
+.split-text .char:nth-child(2)  { transition-delay: 0.03s; }
+.split-text .char:nth-child(3)  { transition-delay: 0.06s; }
+.split-text .char:nth-child(4)  { transition-delay: 0.09s; }
+.split-text .char:nth-child(5)  { transition-delay: 0.12s; }
+.split-text .char:nth-child(6)  { transition-delay: 0.15s; }
+.split-text .char:nth-child(7)  { transition-delay: 0.18s; }
+.split-text .char:nth-child(8)  { transition-delay: 0.21s; }
+.split-text .char:nth-child(9)  { transition-delay: 0.24s; }
+.split-text .char:nth-child(10) { transition-delay: 0.27s; }
+.split-text .char:nth-child(11) { transition-delay: 0.30s; }
+.split-text .char:nth-child(12) { transition-delay: 0.33s; }
+.split-text .char:nth-child(13) { transition-delay: 0.36s; }
+.split-text .char:nth-child(14) { transition-delay: 0.39s; }
+.split-text .char:nth-child(15) { transition-delay: 0.42s; }
+.split-text .char:nth-child(16) { transition-delay: 0.45s; }
+.split-text .char:nth-child(17) { transition-delay: 0.48s; }
+.split-text .char:nth-child(18) { transition-delay: 0.51s; }
+.split-text .char:nth-child(19) { transition-delay: 0.54s; }
+.split-text .char:nth-child(20) { transition-delay: 0.57s; }
+.split-text .char:nth-child(n+21) { transition-delay: 0.60s; }
+.split-text .char.is-space { opacity: 1; transform: none; }
+
+/* ════════════════════════════════════════
+   BLUR TEXT ANIMATION
+════════════════════════════════════════ */
+.blur-text {
+  opacity: 0; filter: blur(14px); transform: translateY(20px);
+  transition: opacity 1s cubic-bezier(0.16,1,0.3,1), filter 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+}
+.blur-text.animated { opacity: 1; filter: blur(0px); transform: translateY(0); }
+.blur-text.blur-delay-1 { transition-delay: 0.15s; }
+.blur-text.blur-delay-2 { transition-delay: 0.30s; }
+.blur-text.blur-delay-3 { transition-delay: 0.45s; }
+
+/* ════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════ */
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ════════════════════════════════════════
+   UTILITIES
+════════════════════════════════════════ */
+.container { max-width: 1280px; margin-inline: auto; padding-inline: 48px; }
+.label { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--muted); }
+
+/* ════════════════════════════════════════
+   1 — NAVBAR
+════════════════════════════════════════ */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  padding: 30px 48px; display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; transition: all 0.4s ease;
+}
+#navbar.scrolled {
+  padding: 18px 48px; background: rgba(8,8,8,0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px;
+  letter-spacing: -0.04em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; margin-left: -10px;
+}
+.nav-logo img { height: 86px; width: auto; object-fit: contain; margin-left: 25px; }
+
+.nav-links-wrapper { justify-self: center; }
+.nav-links { display: flex; align-items: center; list-style: none; background: rgba(12,12,12,0.8); border: 1px solid var(--border); border-radius: 99px; padding: 8px; backdrop-filter: blur(12px); }
+.nav-links li a { display: block; padding: 10px 22px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-radius: 99px; transition: all 0.25s; }
+.nav-links li a:hover, .nav-links li a.active { color: var(--white); background: rgba(255,255,255,0.07); }
+
+.nav-right { justify-self: end; }
+.nav-cta { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 2px; transition: all 0.25s; }
+.nav-cta:hover { color: var(--white); border-color: var(--white); }
+
+/* ════════════════════════════════════════
+   2 — HERO
+════════════════════════════════════════ */
+#hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 140px 24px 80px; }
+.hero-h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(44px, 7.5vw, 108px); line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 24px; overflow: visible; }
+.hero-line { display: block; overflow: hidden; line-height: 1.1; padding-bottom: 0.08em; }
+.hero-h1 .ghost { -webkit-text-stroke: 1px rgba(255,255,255,0.22); color: transparent; }
+.hero-sub { font-size: 14px; line-height: 1.7; color: var(--muted); max-width: 440px; margin-inline: auto; margin-bottom: 40px; }
+.btn-white { padding: 16px 36px; background: var(--white); color: #000; font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 99px; border: none; cursor: pointer; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s; }
+.btn-white:hover { transform: scale(1.04); box-shadow: 0 8px 40px rgba(109,189,128,0.2); }
+
+/* ════════════════════════════════════════
+   3 — BRAND
+════════════════════════════════════════ */
+#brand { padding: 140px 0; background: var(--bg2); border-top: 1px solid var(--border); }
+.brand-quote { font-family: 'Syne', sans-serif; font-size: clamp(24px, 3.5vw, 46px); text-align: center; max-width: 850px; margin: 0 auto; line-height: 1.3; font-style: italic; color: rgba(255,255,255,0.8); }
+.brand-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 80px; text-align: left; }
+.brand-feature h4 { color: var(--green); font-family: 'Syne', sans-serif; font-size: 20px; margin-bottom: 12px; }
+.brand-feature p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+/* ════════════════════════════════════════
+   4 — GUIDE
+════════════════════════════════════════ */
+#guide { padding: 120px 0; }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.step-card { background: var(--bg); padding: 50px 40px; }
+.step-num { font-family: 'Syne', sans-serif; font-size: 48px; color: rgba(255,255,255,0.05); font-weight: 800; margin-bottom: 20px; line-height: 1; }
+
+/* ════════════════════════════════════════
+   5 — PRODUCT
+════════════════════════════════════════ */
+#product { padding: 140px 0; background: var(--bg2); border-top: 1px solid var(--border); overflow: hidden; }
+.section-title { font-family: 'Syne'; font-size: clamp(32px, 5vw, 48px); margin-top: 10px; }
+.swiper { width: 100%; padding: 40px 0 80px 0; }
+.swiper-slide { width: 320px; height: auto; }
+.item-card { background: var(--bg); border: 1px solid var(--border); border-radius: 24px; padding: 16px; transition: border-color 0.4s ease; display: flex; flex-direction: column; height: 100%; }
+.item-card:hover { border-color: rgba(255,255,255,0.2); }
+.item-img { width: 100%; aspect-ratio: 1/1; border-radius: 16px; object-fit: cover; margin-bottom: 20px; background: #111; }
+.item-info { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 10px 10px; margin-top: auto; }
+.item-name { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 600; }
+.item-price { color: var(--green); font-size: 14px; font-weight: 500; margin-top: 4px; }
+.swiper-pagination-bullet { background: var(--muted); opacity: 0.5; }
+.swiper-pagination-bullet-active { background: var(--green); opacity: 1; }
+
+/* ════════════════════════════════════════
+   6 — STORE
+════════════════════════════════════════ */
+#store { padding: 140px 0; }
+.store-flex { display: flex; flex-wrap: wrap; gap: 80px; align-items: center; }
+.store-img { flex: 1; min-width: 320px; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); }
+.store-text { flex: 1; min-width: 320px; }
+
+/* ════════════════════════════════════════
+   7 — CONTACT
+════════════════════════════════════════ */
+#contact { padding: 140px 0 60px; border-top: 1px solid var(--border); }
+.contact-top { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding-bottom: 80px; border-bottom: 1px solid var(--border); margin-bottom: 60px; }
+.contact-left h2 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 8vw, 60px); letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 24px; }
+.contact-email { font-family: 'Syne', sans-serif; font-size: clamp(18px, 4vw, 28px); font-weight: 700; border-bottom: 2px solid var(--green); padding-bottom: 4px; display: inline-block; word-break: break-all; }
+.contact-right { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.col-title { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 24px; display: block; }
+.socials-list, .links-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.socials-list li a, .links-list li a { font-size: 14px; color: var(--muted); transition: 0.3s; }
+.socials-list li a:hover, .links-list li a:hover { color: var(--white); }
+.footer-bottom { display: flex; justify-content: space-between; padding-top: 30px; font-size: 10px; color: rgba(255,255,255,0.2); letter-spacing: 0.2em; }
+
+/* ════════════════════════════════════════
+   8 — MOBILE MENU REVISION (CENTERED)
+════════════════════════════════════════ */
+.mobile-menu {
+  position: fixed; inset: 0; background: var(--bg); z-index: 1000;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  padding: 0 24px; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.mobile-menu.open { opacity: 1; visibility: visible; }
+
+.close-menu-btn {
+  position: absolute; top: 30px; right: 24px; background: none; border: none; color: var(--white);
+  font-size: 32px; font-weight: 300; cursor: pointer; z-index: 1005; transition: color 0.3s ease, transform 0.3s ease;
+}
+.close-menu-btn:hover { color: var(--green); transform: scale(1.1); }
+
+.menu-items { list-style: none; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.menu-link-wrapper { overflow: hidden; padding-bottom: 5px; }
+.menu-items a { 
+  font-family: 'Syne', sans-serif; font-size: clamp(36px, 10vw, 80px); font-weight: 800; color: var(--white); 
+  text-transform: uppercase; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+  transform: translateY(110%); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+.menu-items a:hover { color: var(--green); }
+.menu-items a span { font-size: clamp(14px, 3.5vw, 20px); color: var(--green); font-weight: 500; margin-left: 12px; margin-top: 4px; }
+
+.mobile-menu.open .menu-items a { transform: translateY(0); }
+.mobile-menu.open li:nth-child(1) a { transition-delay: 0.10s; }
+.mobile-menu.open li:nth-child(2) a { transition-delay: 0.15s; }
+.mobile-menu.open li:nth-child(3) a { transition-delay: 0.20s; }
+.mobile-menu.open li:nth-child(4) a { transition-delay: 0.25s; }
+.mobile-menu.open li:nth-child(5) a { transition-delay: 0.30s; }
+.mobile-menu.open li:nth-child(6) a { transition-delay: 0.35s; }
+
+.menu-footer { margin-top: 50px; overflow: hidden; width: 100%; }
+.menu-footer-content { transform: translateY(110%); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: 0.40s; display: flex; flex-direction: column; align-items: center; }
+.mobile-menu.open .menu-footer-content { transform: translateY(0); }
+.m-social-title { font-size: 14px; color: var(--white); margin-bottom: 24px; display: inline-block; border-bottom: 2px solid var(--green); padding-bottom: 4px; }
+.m-social-links { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.m-social-links a { font-size: 16px; color: var(--muted); transition: 0.3s; }
+.m-social-links a:hover { color: var(--white); }
+
+/* ════════════════════════════════════════
+   9 — MOBILE RESPONSIVENESS & TWEAKS
+════════════════════════════════════════ */
+.hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; background: none; border: none; }
+.hamburger span { display: block; width: 26px; height: 1.5px; background: var(--white); }
+
+@media (max-width: 1100px) {
+  /* REVISI: Navbar absolute agar ikut scroll (tidak sticky di pojok) */
+  #navbar, #navbar.scrolled { 
+    position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: flex-end; 
+    background: transparent !important; backdrop-filter: none !important; border: none !important; pointer-events: none; padding: 30px 24px; 
+  }
+  .nav-logo, .nav-links-wrapper, .nav-right { display: none; }
+  .hamburger { display: flex; pointer-events: auto; }
+}
+
+@media (max-width: 900px) { 
+  .steps-grid { grid-template-columns: repeat(2, 1fr); } 
+}
+
+@media (max-width: 768px) {
+  .container { padding-inline: 24px; }
+  /* REVISI: Padding mobile diperkecil agar tidak terlalu kosong */
+  #brand, #product, #store { padding: 80px 0; }
+  #guide { padding: 80px 0; }
+  #contact { padding: 80px 0 40px; }
+  #hero { padding: 120px 20px 60px; min-height: 90svh; }
+  
+  .brand-details { margin-top: 50px; gap: 30px; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .step-card { padding: 30px 24px; }
+  .store-flex { gap: 40px; }
+  
+  .contact-top { grid-template-columns: 1fr; gap: 40px; padding-bottom: 40px; margin-bottom: 40px; }
+  .contact-right { grid-template-columns: 1fr; gap: 30px; }
+  
+  /* REVISI: Pengecilan Swiper Slide untuk HP */
+  .swiper-slide { width: 260px; }
+  
+  /* Footer tata letak agar rapi */
+  .footer-bottom { flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu-btn" id="closeBtn">✕</button>
+
+  <ul class="menu-items">
+    <li>
+      <div class="menu-link-wrapper">
+        <a href="#hero" onclick="closeMobile()">Home <span>01</span></a>
+      </div>
+    </li>
+    <li>
+      <div class="menu-link-wrapper">
+        <a href="#brand" onclick="closeMobile()">Brand <span>02</span></a>
+      </div>
+    </li>
+    <li>
+      <div class="menu-link-wrapper">
+        <a href="#guide" onclick="closeMobile()">Guide <span>03</span></a>
+      </div>
+    </li>
+    <li>
+      <div class="menu-link-wrapper">
+        <a href="#product" onclick="closeMobile()">Product <span>04</span></a>
+      </div>
+    </li>
+    <li>
+      <div class="menu-link-wrapper">
+        <a href="#store" onclick="closeMobile()">Store <span>05</span></a>
+      </div>
+    </li>
+    <li>
+      <div class="menu-link-wrapper">
+        <a href="#contact" onclick="closeMobile()">Contact <span>06</span></a>
+      </div>
+    </li>
+  </ul>
+
+  <div class="menu-footer">
+    <div class="menu-footer-content">
+      <span class="m-social-title">Socials</span>
+      <ul class="m-social-links">
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="https://myasset-nine.vercel.app/asset/foto1.png" alt="Logo">
+    <span style="margin-left: -10px;">Studios.</span>
+  </div>
+
+  <div class="nav-links-wrapper">
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Menu</a></li>
+      <li><a href="#brand">Brand</a></li>
+      <li><a href="#guide">Guide</a></li>
+      <li><a href="#product">Product</a></li>
+      <li><a href="#store">Store</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta">Hubungi Kami</a>
+  </div>
+
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section id="hero">
+  <div class="hero-content">
+    <h1 class="hero-h1" id="heroTitle">
+      <span class="hero-line" data-split>One-click for</span>
+      <span class="hero-line ghost" data-split>Asset Defense</span>
+    </h1>
+    <p class="hero-sub blur-text blur-delay-1">
+      Keamanan blockchain tingkat tinggi dengan estetika visual premium. Satu klik untuk melindungi masa depan finansial Anda.
+    </p>
+    <div class="blur-text blur-delay-2">
+      <a href="#product"><button class="btn-white">Eksplorasi Produk</button></a>
+    </div>
+  </div>
+</section>
+
+<section id="brand">
+  <div class="container">
+    <p class="label blur-text" style="text-align: center; margin-bottom: 30px; color: var(--green);">Our Vision</p>
+    <blockquote class="brand-quote blur-text blur-delay-1">
+      "Standar baru dalam pengalaman digital premium yang memadukan keamanan tak tertembus dengan desain yang memukau."
+    </blockquote>
+
+    <div class="brand-details">
+      <div class="brand-feature blur-text">
+        <h4>Tentang Studio</h4>
+        <p>Studio adalah entitas keamanan digital premium yang berfokus pada proteksi aset kriptografi dan data finansial. Kami berdedikasi untuk menciptakan ekosistem di mana keamanan tingkat tinggi dapat diakses secara elegan.</p>
+      </div>
+      <div class="brand-feature blur-text blur-delay-1">
+        <h4>Keamanan Lapis Baja</h4>
+        <p>Dilengkapi dengan enkripsi militer dan protokol zero-knowledge, sistem kami memastikan bahwa Anda adalah satu-satunya pihak yang memiliki otoritas penuh atas aset Anda tanpa kompromi.</p>
+      </div>
+      <div class="brand-feature blur-text blur-delay-2">
+        <h4>Desain Visioner</h4>
+        <p>Kami mematahkan stigma bahwa keamanan harus rumit. Antarmuka kami dirancang khusus agar intuitif dan mewah, memanjakan mata sekaligus menghemat waktu berharga Anda setiap harinya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="container">
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <h3>Eksplorasi</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-top: 15px;">Pelajari sistem pertahanan aset kami yang dirancang untuk keamanan jangka panjang.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <h3>Aktivasi</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-top: 15px;">Gunakan protokol keamanan satu klik untuk perlindungan instan terhadap ancaman eksternal.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <h3>Optimasi</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-top: 15px;">Pantau performa dan keamanan aset Anda secara real-time melalui dashboard eksklusif.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <h3>Integrasi</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-top: 15px;">Hubungkan dompet digital dan exchange Anda ke dalam satu node perlindungan terpusat.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-num">05</div>
+        <h3>Pemantauan</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-top: 15px;">Dapatkan notifikasi pintar dan analitik AI mengenai potensi kerentanan aset Anda.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-num">06</div>
+        <h3>Skalabilitas</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-top: 15px;">Tingkatkan kapasitas penyimpanan perlindungan Anda seiring dengan bertumbuhnya nilai portofolio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="product">
+  <div class="container">
+    <div style="text-align: center;">
+      <p class="label reveal">The Collection</p>
+      <h2 class="section-title reveal reveal-delay-1">Layanan &amp; Produk</h2>
+      <p class="reveal reveal-delay-2" style="color: var(--muted); font-size: 14px; margin-top: 10px;">(Geser untuk menjelajah galeri 3D)</p>
+    </div>
+
+    <div class="swiper productSwiper reveal reveal-delay-3">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide item-card">
+          <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=600" class="item-img" alt="Cortex Shield">
+          <div class="item-info">
+            <div><div class="item-name">Cortex Shield</div><div class="item-price">IDR 2.499.000</div></div>
+            <span style="color: var(--green);">→</span>
+          </div>
+        </div>
+        <div class="swiper-slide item-card">
+          <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=600" class="item-img" alt="Aelf Protocol">
+          <div class="item-info">
+            <div><div class="item-name">Aelf Protocol</div><div class="item-price">IDR 5.200.000</div></div>
+            <span style="color: var(--green);">→</span>
+          </div>
+        </div>
+        <div class="swiper-slide item-card">
+          <img src="https://images.unsplash.com/photo-1642104704074-907c0698cbd9?auto=format&fit=crop&q=80&w=600" class="item-img" alt="Quant Vault">
+          <div class="item-info">
+            <div><div class="item-name">Quant Vault</div><div class="item-price">IDR 1.850.000</div></div>
+            <span style="color: var(--green);">→</span>
+          </div>
+        </div>
+        <div class="swiper-slide item-card">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600" class="item-img" alt="Nexus Core">
+          <div class="item-info">
+            <div><div class="item-name">Nexus Core</div><div class="item-price">IDR 3.100.000</div></div>
+            <span style="color: var(--green);">→</span>
+          </div>
+        </div>
+        <div class="swiper-slide item-card">
+          <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&q=80&w=600" class="item-img" alt="Zenith Node">
+          <div class="item-info">
+            <div><div class="item-name">Zenith Node</div><div class="item-price">IDR 4.500.000</div></div>
+            <span style="color: var(--green);">→</span>
+          </div>
+        </div>
+        <div class="swiper-slide item-card">
+          <img src="https://images.unsplash.com/photo-1614064641913-a530a5000c00?auto=format&fit=crop&q=80&w=600" class="item-img" alt="Cipher Sentries">
+          <div class="item-info">
+            <div><div class="item-name">Cipher Sentries</div><div class="item-price">IDR 2.250.000</div></div>
+            <span style="color: var(--green);">→</span>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<section id="store">
+  <div class="container">
+    <div class="store-flex">
+      <div class="store-img reveal">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=900" alt="Studio Store">
+      </div>
+      <div class="store-text">
+        <p class="label reveal" style="margin-bottom: 20px;">Flagship Store</p>
+        <h2 class="section-title reveal reveal-delay-1" style="margin-bottom: 30px;">Jakarta Headquarter</h2>
+        <p class="reveal reveal-delay-2" style="color: var(--muted); line-height: 1.8; margin-bottom: 30px;">
+          Jl. Senopati No. 45, Kebayoran Baru, Jakarta Selatan.<br>
+          Buka setiap hari: 10:00 — 21:00
+        </p>
+        <a href="#" class="reveal reveal-delay-3" style="color: var(--green); letter-spacing: 0.2em; font-size: 12px; font-weight: 600;">MAPS DIRECTION →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-top">
+      <div class="contact-left reveal">
+        <h2>Mari<br>Terhubung.</h2>
+        <p style="color: var(--muted); margin: 24px 0 40px; max-width: 360px;">Ada pertanyaan seputar produk kami? Tim kami siap membantu Anda kapan saja.</p>
+        <a href="mailto:hello@studio.co.id" class="contact-email">hello@studio.co.id</a>
+      </div>
+      <div class="contact-right">
+        <div class="reveal reveal-delay-1">
+          <span class="col-title">Media Sosial</span>
+          <ul class="socials-list">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <span class="col-title">Navigasi</span>
+          <ul class="links-list">
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#product">Produk</a></li>
+            <li><a href="#store">Toko</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 STUDIO INDONESIA. ALL RIGHTS RESERVED.</p>
+      <a href="#hero">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+/* 1. LENIS SMOOTH SCROLL */
+const lenis = new Lenis({
+  duration: 1.4,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true,
+  wheelMultiplier: 0.9,
+  touchMultiplier: 1.8,
+});
+
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+/* 2. SPLIT TEXT */
+function splitIntoChars(el) {
+  const text = el.textContent;
+  el.innerHTML = '';
+  el.classList.add('split-text');
+
+  [...text].forEach(ch => {
+    const span = document.createElement('span');
+    span.classList.add('char');
+    if (ch === ' ') {
+      span.classList.add('is-space');
+      span.innerHTML = '&nbsp;';
+    } else {
+      span.textContent = ch;
+    }
+    el.appendChild(span);
+  });
+}
+
+document.querySelectorAll('[data-split]').forEach(line => splitIntoChars(line));
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('[data-split]').forEach(line => {
+      line.classList.add('animated');
+    });
+    setTimeout(() => {
+      document.querySelectorAll('#hero .blur-text').forEach(el => {
+        el.classList.add('animated');
+      });
+    }, 300);
+  }, 200);
+});
+
+/* 3. INTERSECTION OBSERVER */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (el.classList.contains('reveal')) {
+      el.classList.add('visible');
+    }
+    if (el.classList.contains('blur-text') && !el.closest('#hero')) {
+      el.classList.add('animated');
+    }
+    observer.unobserve(el);
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .blur-text').forEach(el => observer.observe(el));
+
+/* 4. NAVBAR SCROLL (Hanya berlaku di Desktop) */
+lenis.on('scroll', ({ scroll }) => {
+  // Hanya tambah class scrolled bila layar di atas 1100px
+  if (window.innerWidth > 1100) {
+    document.getElementById('navbar').classList.toggle('scrolled', scroll > 60);
+  }
+});
+
+/* 5. MOBILE MENU LOGIC (OPEN & CLOSE) */
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+const closeBtn = document.getElementById('closeBtn');
+
+ham.addEventListener('click', () => { mob.classList.add('open'); });
+closeBtn.addEventListener('click', closeMobile);
+
+function closeMobile() { mob.classList.remove('open'); }
+
+/* 6. ACTIVE NAV LINK */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+lenis.on('scroll', ({ scroll }) => {
+  let curr = "";
+  sections.forEach(s => { if (scroll >= s.offsetTop - 150) curr = s.getAttribute("id"); });
+  navLinks.forEach(a => {
+    a.classList.remove("active");
+    if (a.getAttribute("href").includes(curr)) a.classList.add("active");
+  });
+});
+
+/* 7. SWIPER 3D CIRCULAR GALLERY INIT */
+var swiper = new Swiper(".productSwiper", {
+  effect: "coverflow",
+  grabCursor: true,
+  centeredSlides: true,
+  slidesPerView: "auto",
+  loop: true,
+  coverflowEffect: {
+    rotate: 15,       
+    stretch: 0,
+    depth: 250,       
+    modifier: 1,
+    slideShadows: false,
+  },
+  pagination: {
+    el: ".swiper-pagination",
+    clickable: true,
+    dynamicBullets: true,
+  },
+});
+
+/* 8. SMOOTH ANCHOR */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', e => {
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    lenis.scrollTo(target, { offset: -80, duration: 1.6 });
+    closeMobile();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUVERA — Pure Nature, Visible Results</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <style>
+        /* --- CSS VARIABLES & TOKENS --- */
+        :root {
+            --primary-bg: #FCF9F2;
+            --secondary-bg: #F9E4D4;
+            --white: #FFFFFF;
+            --text-dark: #2C2825;
+            --text-light: #6B6561;
+            --accent: #D4A373;
+            --accent-light: #E6C5A3;
+            --shadow-soft: 0 10px 30px rgba(44, 40, 37, 0.04);
+            --shadow-md: 0 15px 35px rgba(44, 40, 37, 0.08);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --nav-bg: rgba(252, 249, 242, 0.8);
+            --nav-bg-scrolled: rgba(252, 249, 242, 0.95);
+            --footer-bg: #2C2825;
+            --footer-text: rgba(255, 255, 255, 0.7);
+            --footer-heading: #FFFFFF;
+            --footer-border: rgba(255, 255, 255, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --primary-bg: #1A1816;
+            --secondary-bg: #2C2825;
+            --white: #24211E;
+            --text-dark: #F2ECE4;
+            --text-light: #A8A096;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 15px 35px rgba(0, 0, 0, 0.4);
+            --nav-bg: rgba(26, 24, 22, 0.8);
+            --nav-bg-scrolled: rgba(26, 24, 22, 0.95);
+            --footer-bg: #100E0C;
+            --footer-text: rgba(255, 255, 255, 0.6);
+            --footer-heading: #F2ECE4;
+            --footer-border: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- LENIS SMOOTH SCROLL --- */
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        /* --- BASE & ACCESSIBILITY --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: auto;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--primary-bg);
+            background-image: radial-gradient(rgba(212, 163, 115, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a,
+        button {
+            transition: var(--transition-smooth);
+        }
+
+        *:focus-visible {
+            outline: 2px dashed var(--accent);
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid var(--text-dark);
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--text-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 1px solid var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-dark);
+            color: var(--white);
+        }
+
+        /* --- SCROLL REVEAL ENGINE --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition-smooth);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- STICKY NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: var(--transition-smooth);
+            padding: 20px 0;
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background-color: var(--nav-bg-scrolled);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo img {
+            height: 64px;
+            width: auto;
+            object-fit: contain;
+            margin-left: -10px;
+        }
+
+        .nav-links {
+            display: none;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 400;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background-color: var(--accent);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-dark);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: none;
+        }
+
+        /* --- 1. HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4a373' opacity='0.06'%3E%3Cpath d='M17,8C15.3,8 13.2,9.3 12,10.7C10.8,9.3 8.7,8 7,8C4.2,8 2,10.2 2,13C2,17.6 9,22 12,22C15,22 22,17.6 22,13C22,10.2 19.8,8 17,8M12,20C10,18.6 4,14.4 4,13C4,11.3 5.3,10 7,10C8.9,10 10.8,11.8 11,12H13C13.2,11.8 15.1,10 17,10C18.7,10 20,11.3 20,13C20,14.4 14,18.6 12,20Z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text {
+            opacity: 0;
+            animation: fadeUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation-delay: 0.2s;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            max-width: 520px;
+        }
+
+        .hero-image-wrapper {
+            opacity: 0;
+            animation: fadeUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation-delay: 0.5s;
+            position: relative;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* --- 2. ABOUT SECTION --- */
+        .about-box {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 4rem 2rem;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+
+        .about-box p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 3.5rem auto;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .logos-wrapper {
+            border-top: 1px solid rgba(212, 163, 115, 0.15);
+            padding-top: 2.5rem;
+        }
+
+        .logos-wrapper h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .logos-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .logo-item {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            opacity: 0.4;
+            transition: var(--transition-smooth);
+        }
+
+        .logo-item:hover {
+            opacity: 0.8;
+            color: var(--accent);
+        }
+
+        /* --- 3. PRODUCT FEATURES --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border: 1px solid rgba(249, 228, 212, 0.5);
+            padding: 3rem 2rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--secondary-bg);
+        }
+
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            font-size: 1.6rem;
+            color: var(--accent);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover .icon-circle {
+            background-color: var(--secondary-bg);
+            transform: rotate(10deg);
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* --- 4. OUR PRODUCTS --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-img-container {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background-color: var(--primary-bg);
+        }
+
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover .product-img-container img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-info p {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .btn-cart {
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 1px solid var(--text-dark);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-cart.added {
+            background-color: #4CAF50;
+            color: var(--white);
+            border-color: #4CAF50;
+        }
+
+        /* --- 5. WHY CHOOSE US --- */
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .comp-card {
+            padding: 3.5rem 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .comp-card.brand-premium {
+            background-color: var(--secondary-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .comp-card.brand-premium::after {
+            content: '★';
+            position: absolute;
+            right: -20px;
+            top: -30px;
+            font-size: 12rem;
+            color: rgba(255, 255, 255, 0.25);
+            font-family: serif;
+        }
+
+        .comp-card.others {
+            background-color: var(--white);
+            border: 1px solid rgba(44, 40, 37, 0.05);
+        }
+
+        .comp-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .list-items {
+            list-style: none;
+        }
+
+        .list-items li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        .list-items i {
+            margin-top: 5px;
+        }
+
+        .list-items .fa-circle-check {
+            color: #3E8E41;
+        }
+
+        .list-items .fa-circle-xmark {
+            color: #C94A4A;
+            opacity: 0.6;
+        }
+
+        /* --- 6. CONTACT SECTION --- */
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .social-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease, background-color 0.3s ease !important;
+        }
+
+        .social-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+            background-color: var(--secondary-bg);
+        }
+
+        .social-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .social-left i {
+            font-size: 1.75rem;
+            color: var(--accent);
+            width: 30px;
+            text-align: center;
+        }
+
+        .social-left h4 {
+            font-size: 1.05rem;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .social-card span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 4rem 0 2rem 0;
+            font-size: 0.9rem;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--footer-border);
+            padding-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            color: var(--footer-heading);
+            font-size: 1.7rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links h4 {
+            color: var(--footer-heading);
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--footer-text);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            text-align: center;
+        }
+
+        .certifications {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- KEYFRAMES ANIMATION --- */
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- REACTBITS ANIMATIONS --- */
+        .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(60px) rotate(8deg);
+            will-change: transform, opacity;
+        }
+
+        .blur-char {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(12px);
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s ease;
+        }
+
+        .blur-char.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .stagger-child {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .stagger-child.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- MEDIA QUERIES (TABLET & DESKTOP) --- */
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: flex;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            .hero {
+                padding-top: 0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 4rem;
+            }
+
+            .hero-text h1 {
+                font-size: 4rem;
+            }
+
+            .hero-img {
+                height: 550px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .why-us-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .social-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo" aria-label="AUVERA Home">
+                <img src="https://myasset-nine.vercel.app/asset/foto2.png" alt="AUVERA Logo">
+                AUVERA
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <button id="theme-toggle" class="btn-outline"
+                    style="border:none; cursor:pointer; font-size:1.2rem; background:transparent; color:var(--text-dark); padding: 5px;"
+                    aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#products" class="btn btn-outline" style="padding: 8px 24px; font-size: 0.85rem;">Shop Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1 id="hero-headline">Pure Nature,<br>Visible Results.</h1>
+                    <p>Rasakan keajaiban botani organik murni. Ditransformasikan oleh sains modern untuk memberikan
+                        hasil nyata pada kulit Anda tanpa bahan kimia berbahaya.</p>
+                    <a href="#products" class="btn">Shop Collection</a>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9"
+                        alt="Botol kaca premium serum wajah AUVERA dikelilingi dedaunan hijau" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="container reveal" id="about">
+        <div class="about-box">
+            <h2>Filosofi Keberlanjutan</h2>
+            <p>"Kami percaya kecantikan sejati tidak mengorbankan bumi. Setiap tetes produk AUVERA bersumber dari
+                perkebunan organik yang etis, menghasilkan formula murni yang bekerja aktif selaras dengan ritme alami
+                kulit Anda."</p>
+
+            <div class="logos-wrapper">
+                <h4>Sertifikasi & Standar Kami</h4>
+                <div class="logos-grid">
+                    <div class="logo-item" title="100% Organic"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="logo-item" title="Dermatologist Tested"><i class="fa-solid fa-user-shield"></i></div>
+                    <div class="logo-item" title="Cruelty Free"><i class="fa-solid fa-paw"></i></div>
+                    <div class="logo-item" title="BPOM Certified"><i class="fa-solid fa-award"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container reveal" id="features">
+        <h2 class="section-title blur-title">Standar Kemurnian</h2>
+        <div class="features-grid" id="features-grid">
+            <div class="feature-card stagger-child">
+                <div class="icon-circle"><i class="fa-solid fa-droplet"></i></div>
+                <h3>100% Bahan Alami</h3>
+                <p>Diproses tanpa paraben, sulfat, pewangi buatan, atau pengawet kimia sintetis.</p>
+            </div>
+            <div class="feature-card stagger-child">
+                <div class="icon-circle"><i class="fa-solid fa-microscope"></i></div>
+                <h3>Uji Dermatologi</h3>
+                <p>Teruji secara klinis aman, hipoalergenik, dan efektif untuk tipe kulit sensitif.</p>
+            </div>
+            <div class="feature-card stagger-child">
+                <div class="icon-circle"><i class="fa-solid fa-heart"></i></div>
+                <h3>Cruelty Free</h3>
+                <p>Seluruh proses riset dan produksi berkomitmen penuh tanpa pengujian pada hewan.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container reveal" id="products">
+        <h2 class="section-title blur-title">Produk Unggulan</h2>
+        <div class="products-grid" id="products-grid">
+            <div class="product-card stagger-child">
+                <div class="product-img-container">
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80"
+                        alt="Botol serum pipet Radiance Serum AUVERA">
+                </div>
+                <div class="product-info">
+                    <h3>Radiance Serum</h3>
+                    <p>Konsentrat Kakadu Plum dan Hyaluronic Acid untuk mencerahkan noda hitam secara instan.</p>
+                    <div class="product-meta">
+                        <span class="price">Rp 249.000</span>
+                        <button class="btn-cart" aria-label="Tambah Radiance Serum ke keranjang">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card stagger-child">
+                <div class="product-img-container">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80"
+                        alt="Botol pump minimalis Botanical Cleanser AUVERA">
+                </div>
+                <div class="product-info">
+                    <h3>Botanical Cleanser</h3>
+                    <p>Pembersih wajah hidran berbahan dasar lidah buaya yang mengangkat kotoran dengan lembut.</p>
+                    <div class="product-meta">
+                        <span class="price">Rp 175.000</span>
+                        <button class="btn-cart" aria-label="Tambah Botanical Cleanser ke keranjang">Add to
+                            Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80"
+                        alt="Jar putih minimalis Night Repair Cream AUVERA">
+                </div>
+                <div class="product-info">
+                    <h3>Night Repair Cream</h3>
+                    <p>Nutrisi intensif semalam dengan ekstrak mawar laut untuk mengunci kekenyalan kulit.</p>
+                    <div class="product-meta">
+                        <span class="price">Rp 310.000</span>
+                        <button class="btn-cart" aria-label="Tambah Night Repair Cream ke keranjang">Add to
+                            Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container reveal" id="why-us">
+        <h2 class="section-title blur-title">Perbandingan Kualitas</h2>
+        <div class="why-us-grid">
+            <div class="comp-card brand-premium">
+                <h3>AUVERA</h3>
+                <ul class="list-items">
+                    <li><i class="fa-solid fa-circle-check"></i> Bahan aktif 100% tersertifikasi organik</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Kemasan kaca amber yang dapat didaur ulang</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Formulasi ramah lingkungan & bebas paraben</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Perubahan tekstur kulit nyata dalam 14 hari</li>
+                </ul>
+            </div>
+            <div class="comp-card others">
+                <h3>Brand Komersial Umum</h3>
+                <ul class="list-items">
+                    <li><i class="fa-solid fa-circle-xmark"></i> Menggunakan pengisi (filler) kimia sintetis</li>
+                    <li><i class="fa-solid fa-circle-xmark"></i> Botol plastik sekali pakai memperbanyak limbah</li>
+                    <li><i class="fa-solid fa-circle-xmark"></i> Seringkali mengandung pewangi pemicu iritasi</li>
+                    <li><i class="fa-solid fa-circle-xmark"></i> Hasil instan sementara namun merusak skin barrier</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="container reveal" id="contact">
+        <h2 class="section-title blur-title">Find Us On Socials</h2>
+        <div class="social-grid">
+            <a href="https://instagram.com" class="social-card" target="_blank" rel="noopener"
+                aria-label="Kunjungi Instagram AUVERA">
+                <div class="social-left">
+                    <i class="fa-brands fa-instagram"></i>
+                    <h4>@auvera.skin</h4>
+                </div>
+                <span>Follow</span>
+            </a>
+            <a href="https://tiktok.com" class="social-card" target="_blank" rel="noopener"
+                aria-label="Kunjungi TikTok AUVERA">
+                <div class="social-left">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <h4>@auvera_official</h4>
+                </div>
+                <span>Follow</span>
+            </a>
+            <a href="https://youtube.com" class="social-card" target="_blank" rel="noopener"
+                aria-label="Kunjungi YouTube AUVERA">
+                <div class="social-left">
+                    <i class="fa-brands fa-youtube"></i>
+                    <h4>AUVERA Beauty</h4>
+                </div>
+                <span>Watch</span>
+            </a>
+            <a href="https://twitter.com" class="social-card" target="_blank" rel="noopener"
+                aria-label="Kunjungi Twitter X AUVERA">
+                <div class="social-left">
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <h4>@auveraskin</h4>
+                </div>
+                <span>Follow</span>
+            </a>
+            <a href="https://pinterest.com" class="social-card" target="_blank" rel="noopener"
+                aria-label="Kunjungi Pinterest AUVERA">
+                <div class="social-left">
+                    <i class="fa-brands fa-pinterest"></i>
+                    <h4>AUVERA Organic</h4>
+                </div>
+                <span>Visit</span>
+            </a>
+            <a href="https://wa.me" class="social-card" target="_blank" rel="noopener"
+                aria-label="Hubungi Customer Service AUVERA melalui WhatsApp">
+                <div class="social-left">
+                    <i class="fa-solid fa-comments"></i>
+                    <h4>+62 812-3456-7890</h4>
+                </div>
+                <span>Chat</span>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>AUVERA</h3>
+                <p style="max-width: 400px; color: var(--footer-text);">Premium Organic Skincare engineered to reveal
+                    your timeless inner glow through the pure strength of nature.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Our Philosophy</a></li>
+                    <li><a href="#features">Our Pure Standards</a></li>
+                    <li><a href="#products">Shop Collection</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom" style="padding: 0;">
+            <p>&copy; 2026 AUVERA Official. All rights reserved.</p>
+            <div class="certifications">
+                <span>Ecocert Certified</span>
+                <span>•</span>
+                <span>BPOM RI</span>
+                <span>•</span>
+                <span>100% Vegan</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // =============================================
+            // 1. LENIS SMOOTH SCROLL (From DarkStyle)
+            // =============================================
+            const lenis = new Lenis({
+                duration: 1.4,
+                easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smoothWheel: true,
+                wheelMultiplier: 0.9,
+                touchMultiplier: 1.8,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // =============================================
+            // 2. STICKY NAVBAR (Updated to use Lenis)
+            // =============================================
+            const navbar = document.getElementById('navbar');
+            lenis.on('scroll', ({ scroll }) => {
+                navbar.classList.toggle('scrolled', scroll > 50);
+            });
+
+            // =============================================
+            // 3. SMOOTH ANCHOR NAVIGATION
+            // =============================================
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', e => {
+                    const target = document.querySelector(anchor.getAttribute('href'));
+                    if (!target) return;
+                    e.preventDefault();
+                    lenis.scrollTo(target, { offset: -80, duration: 1.6 });
+                });
+            });
+
+            // =============================================
+            // 4. THEME TOGGLE
+            // =============================================
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = themeToggleBtn ? themeToggleBtn.querySelector('i') : null;
+
+            function setTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('auvera-theme', theme);
+                if (themeIcon) {
+                    themeIcon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+                }
+            }
+
+            const savedTheme = localStorage.getItem('auvera-theme');
+            if (savedTheme) {
+                setTheme(savedTheme);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                setTheme('dark');
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    const currentTheme = document.documentElement.getAttribute('data-theme');
+                    setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+                });
+            }
+
+            // =============================================
+            // 5. SCROLL REVEAL
+            // =============================================
+            const revealObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // =============================================
+            // 6. ADD TO CART
+            // =============================================
+            document.querySelectorAll('.btn-cart').forEach(button => {
+                button.addEventListener('click', function () {
+                    const orig = this.textContent;
+                    this.classList.add('added');
+                    this.textContent = 'Added ✓';
+                    this.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        this.classList.remove('added');
+                        this.textContent = orig;
+                        this.style.pointerEvents = 'auto';
+                    }, 2000);
+                });
+            });
+
+            // =============================================
+            // 7. REACTBITS ANIMATION 1: SplitText (Hero H1)
+            // =============================================
+            function splitText(el) {
+                const html = el.innerHTML;
+                const parts = html.split(/(<br\s*\/?>)/gi);
+                el.innerHTML = '';
+                let charIndex = 0;
+                parts.forEach(part => {
+                    if (/^<br/i.test(part)) {
+                        el.appendChild(document.createElement('br'));
+                    } else {
+                        [...part].forEach(ch => {
+                            const span = document.createElement('span');
+                            span.className = 'char';
+                            span.textContent = ch === ' ' ? '\u00A0' : ch;
+                            span.style.transitionDelay = (charIndex * 35) + 'ms';
+                            span.style.transition = 'opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1)';
+                            el.appendChild(span);
+                            charIndex++;
+                        });
+                    }
+                });
+            }
+
+            const heroH1 = document.getElementById('hero-headline');
+            if (heroH1) {
+                splitText(heroH1);
+                setTimeout(() => {
+                    heroH1.querySelectorAll('.char').forEach(c => {
+                        c.style.opacity = '1';
+                        c.style.transform = 'translateY(0) rotate(0deg)';
+                    });
+                }, 400);
+            }
+
+            // =============================================
+            // 8. REACTBITS ANIMATION 2: BlurText
+            // =============================================
+            function initBlurText(el) {
+                const words = el.textContent.trim().split(' ');
+                el.innerHTML = '';
+                words.forEach((word, i) => {
+                    const span = document.createElement('span');
+                    span.className = 'blur-char';
+                    span.textContent = word + (i < words.length - 1 ? '\u00A0' : '');
+                    span.style.transitionDelay = (i * 80) + 'ms';
+                    el.appendChild(span);
+                });
+            }
+
+            const blurTitles = document.querySelectorAll('.blur-title');
+            blurTitles.forEach(el => initBlurText(el));
+
+            const blurObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.blur-char').forEach(c => c.classList.add('visible'));
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            blurTitles.forEach(el => blurObserver.observe(el));
+
+            // =============================================
+            // 9. REACTBITS ANIMATION 4: Magnet (Social Cards)
+            // =============================================
+            document.querySelectorAll('.social-card').forEach(card => {
+                card.addEventListener('mousemove', function (e) {
+                    const rect = this.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    const dx = (e.clientX - cx) * 0.25;
+                    const dy = (e.clientY - cy) * 0.25;
+                    this.style.transform = `translate(${dx}px, ${dy}px) scale(1.03)`;
+                    this.style.boxShadow = '0 20px 40px rgba(44,40,37,0.12)';
+                });
+                card.addEventListener('mouseleave', function () {
+                    this.style.transform = '';
+                    this.style.boxShadow = '';
+                });
+            });
+
+            // =============================================
+            // 10. REACTBITS ANIMATION 5: Stagger Cards
+            // =============================================
+            const staggerObs = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const siblings = entry.target.parentElement.querySelectorAll('.stagger-child');
+                        siblings.forEach((child, i) => {
+                            setTimeout(() => child.classList.add('visible'), i * 120);
+                        });
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            ['features-grid', 'products-grid'].forEach(id => {
+                const grid = document.getElementById(id);
+                if (grid) {
+                    const first = grid.querySelector('.stagger-child');
+                    if (first) staggerObs.observe(first);
+                }
+            });
+
+        });
+    </script>
+</body>
+
+</html>
